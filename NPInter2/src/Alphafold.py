@@ -68,13 +68,18 @@ def download_pdb(uniprot_id):
 def main():
     input_file = "../Data/all_ids.txt"  # 每行一个 UniProt ID
 
-    if not os.path.exists(input_file):
-        print(f"❌ 输入文件不存在: {input_file}")
-        return
-
-    # 读取所有 UniProt ID
-    with open(input_file, 'r', encoding='utf-8') as f:
-        uniprot_ids = [line.strip() for line in f if line.strip()]
+    if os.path.exists(input_file):
+        with open(input_file, 'r', encoding='utf-8') as f:
+            uniprot_ids = [line.strip() for line in f if line.strip()]
+    else:
+        import pandas as pd
+        csv_file = "../Data/NPInter2.csv"
+        if not os.path.exists(csv_file):
+            print(f"❌ 输入文件不存在: {input_file} 或 {csv_file}")
+            return
+        df = pd.read_csv(csv_file, sep='\t')
+        prot_df = df[df['Target Node Attribute'] == 'protein']
+        uniprot_ids = sorted(prot_df['target_node'].dropna().astype(str).unique().tolist())
 
     print(f"🔍 共找到 {len(uniprot_ids)} 个 UniProt ID，开始多线程下载...\n")
 

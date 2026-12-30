@@ -1,52 +1,54 @@
 ### Python
-# Byte-compiled files
 __pycache__/
 *.py[cod]
 *$py.class
-
-# C extensions
 *.so
-
-# Distribution / packaging
 build/
 dist/
 *.egg-info/
 *.egg
-
-# dotenv environment variable files
 .env
-
-# Virtual environments
 .venv
 env/
 venv/
-
-# Unit test / coverage reports
 htmlcov/
 .tox/
 .nox/
 .coverage
 .coverage.*
 .pytest_cache/
-
-# Type checkers
 .mypy_cache/
-
-# Jupyter Notebook
 .ipynb_checkpoints
+.idea/
 
-# pyenv
-# .python-version
+### Large pre-trained residue embedding graphs (generate via rna_fm.py / protein_ems.py)
+NPInter2/Data/RNA_Graph_fm/
+NPInter2/Data/Protein_Graph_EMS/
+RPI7317/Data/RNA_Graph_7317_fm/
+RPI7317/Data/Protein_Graph_7317_EMS/
+NPInter5/Data/RNA_Graph_fm_NPInter5/
+NPInter5/Data/Protein_Graph_EMS_NPInter5/
+
+### Regeneratable large caches, NPInter5 binary graphs, and ablation weights
+NPInter5/Data/AlphaFold_PDB_NPInter5/
+NPInter5/Data/Protein_Graph_NPInter5/
+NPInter5/Data/RNA_Graph_NPInter5/
+NPInter2/src/checkpoints_no_attention/
+NPInter2/src/teacher_cache_no_attention/
+NPInter2/src/student_processed_weighted/
+RPI7317/src/checkpoints_no_attention/
+RPI7317/src/teacher_cache_no_attention/
+RPI7317/src/student_processed_weighted/
+
+### Temporary & generated analysis outputs
+plfold_dp.ps
+plfold_lunp
+NPInter2/src/img/
+NPInter2/src/case_study_*_results.csv
+scripts/figures/
 
 ### Windows
-# Windows thumbnail cache files
 Thumbs.db
-
-# Folder config file
 [Dd]esktop.ini
-
-# Recycle Bin used on file shares
 $RECYCLE.BIN/
-
-# Windows shortcuts
 *.lnk

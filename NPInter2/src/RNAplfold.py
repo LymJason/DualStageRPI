@@ -2,9 +2,9 @@ import os
 import torch
 from RNA import RNA
 
-# 设置路径
-input_file = "../Data/single_rna.fasta"
-output_dir = "../Data/single_rna"
+# 设置路径（如需单独为案例分析 6G99/2M8D 构图，可改为 ../Data/single_rna.fasta 和 ../Data/single_rna）
+input_file = "../Data/lncRNA_sequence.fasta"
+output_dir = "../Data/RNA_Graphs"
 os.makedirs(output_dir, exist_ok=True)
 
 

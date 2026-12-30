@@ -1,3 +1,4 @@
+import argparse
 import os
 import torch
 import numpy as np
@@ -16,48 +17,46 @@ class StudentDataset(Dataset):
         return len(self.y)
 
     def __getitem__(self, idx):
-        # 不再拆分 RNA 和 Protein 特征，直接返回拼接后的完整特征
         return self.x[idx], self.y[idx]
 
 
-def train():
+def train(strategy="zhijie"):
     config = {
-        "processed_dir": "./student_processed_llm",
-        "save_dir": "./student_checkpoints_llm",
+        "processed_dir": f"./student_processed_{strategy}",
+        "save_dir": f"./student_checkpoints_{strategy}",
         "lr": 1e-3,
         "epochs": 150,
         "batch_size": 128,
         "input_dim": 256,
         "hidden_dim": 128,
-        "device": torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        "device": torch.device("cuda" if torch.cuda.is_available() else "cpu"),
     }
     os.makedirs(config["save_dir"], exist_ok=True)
     all_fold_metrics = []
 
     for fold_idx in range(1, 6):
-        print(f"\n========== 学生模型 Fold {fold_idx} 训练 ==========")
+        print(f"\n========== 学生模型 ({strategy}) Fold {fold_idx} 训练 ==========")
         data_path = os.path.join(config["processed_dir"], f"fold{fold_idx}_processed.pt")
         if not os.path.exists(data_path):
             print(f"跳过 Fold {fold_idx}: 找不到文件 {data_path}")
             continue
 
-        data = torch.load(data_path)
+        data = torch.load(data_path, weights_only=False)
 
         train_loader = DataLoader(
             StudentDataset(data["train_x"], data["train_y"]),
             batch_size=config["batch_size"],
-            shuffle=True
+            shuffle=True,
         )
         val_loader = DataLoader(
             StudentDataset(data["val_x"], data["val_y"]),
             batch_size=config["batch_size"],
-            shuffle=False
+            shuffle=False,
         )
 
-        # 直接将 256 维拼接特征输入预测头
         model = RPIStudentModel(
             input_dim=config["input_dim"],
-            hidden_dim=config["hidden_dim"]
+            hidden_dim=config["hidden_dim"],
         ).to(config["device"])
 
         optimizer = torch.optim.Adam(model.parameters(), lr=config["lr"])
@@ -102,7 +101,7 @@ def train():
                 best_fold_m = [acc, r, s, p, mcc]
                 torch.save(
                     model.state_dict(),
-                    os.path.join(config["save_dir"], f"student_fold{fold_idx}_best.pth")
+                    os.path.join(config["save_dir"], f"student_fold{fold_idx}_best.pth"),
                 )
 
             if (epoch + 1) % 50 == 0:
@@ -114,7 +113,7 @@ def train():
     if all_fold_metrics:
         avg_m = np.mean(all_fold_metrics, axis=0)
         print("\n" + "=" * 40)
-        print("5-Fold 最终平均实验结果:")
+        print(f"5-Fold 最终平均实验结果 ({strategy}):")
         print(f"Accuracy:    {avg_m[0]:.4f}")
         print(f"Sensitivity: {avg_m[1]:.4f} (Recall)")
         print(f"Specificity: {avg_m[2]:.4f}")
@@ -124,4 +123,13 @@ def train():
 
 
 if __name__ == "__main__":
-    train()
+    parser = argparse.ArgumentParser(description="Train Stage-2 DualStageRPI student classifier (NPInter2.0)")
+    parser.add_argument(
+        "--strategy",
+        type=str,
+        default="zhijie",
+        choices=["zhijie", "guiyihua", "weighted", "gaosi", "nonb", "llm"],
+        help="Neighbor aggregation strategy (default: zhijie, best on NPInter2.0)",
+    )
+    args = parser.parse_args()
+    train(strategy=args.strategy)

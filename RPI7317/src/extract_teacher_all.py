@@ -3,7 +3,7 @@ import os
 import torch
 from tqdm import tqdm
 from modelbase import RPIModel as TeacherModel
-from dataset2 import RPIDataset, collate_fn
+from dataset import RPIDataset, collate_fn
 from torch_geometric.data import Batch
 
 def extract_features_with_confidence():

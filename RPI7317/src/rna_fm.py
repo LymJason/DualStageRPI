@@ -5,7 +5,7 @@ from multimolecule import RnaTokenizer, RnaFmModel
 
 
 # 设置路径
-input_dir = "../Data/RNA_Graphs_7317"
+input_dir = "../Data/RNA_Graph_7317"
 output_dir = "../Data/RNA_Graph_7317_fm"
 os.makedirs(output_dir, exist_ok=True)
 

@@ -18,11 +18,11 @@ config = {
     "split_indices_path": "./split_indices.pt",  # 预生成的划分索引文件
     "batch_size": 16,
     "lr": 3e-4,
-    "epochs": 50,
+    "epochs": 55,
     "device": "cuda" if torch.cuda.is_available() else "cpu",
     "k_folds": 5,
     "hidden_dim": 128,
-    "save_dir": "./checkpoints_no_attention",
+    "save_dir": "./checkpoints",
     "model_name": "rpi_model",
     "seed": 42,
 }

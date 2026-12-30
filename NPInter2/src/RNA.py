@@ -5,7 +5,7 @@ import torch
 from torch_geometric.data import HeteroData
 
 # 设置图保存路径
-GRAPH_OUTPUT_DIR = "../Data/RNA_Graph"
+GRAPH_OUTPUT_DIR = "../Data/RNA_Graphs"
 os.makedirs(GRAPH_OUTPUT_DIR, exist_ok=True)
 
 class RNA:
